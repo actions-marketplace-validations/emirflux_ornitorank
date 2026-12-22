@@ -47,7 +47,7 @@ $ uvx --from ornitorank ornito telemetry referral "https://chatgpt.com/?q=best+g
 ChatGPT (vendor=OpenAI, via=referer, ai_ref=True)
 ```
 
-Using **Cursor** or **Claude Code**? Connect the **9-tool MCP server** with `uvx --from ornitorank ornito-mcp` or try live in your browser at **[ornitorank.me](https://ornitorank.me)**.
+Using **Cursor** or **Claude Code**? Connect the **9-tool MCP server** with `uvx --from ornitorank ornito-mcp`, install the **Agent Skills** (including the `100 vs 100` Citation Depth tie-breaker) with `npx skills add emirflux/ornitorank`, or try live in your browser at **[ornitorank.me](https://ornitorank.me)**.
 
 <div align="center" id="product-demo">
 
