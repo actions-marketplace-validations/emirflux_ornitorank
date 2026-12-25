@@ -22,6 +22,7 @@ from ornito.fixers import (
     detect_repo_framework,
     write_fix_bundle,
 )
+from ornito.hijack import render_hijack_markdown, run_citation_hijack
 from ornito.loop.drafter import approve_draft, build_rolling_draft
 from ornito.loop.finder import find_opportunities
 from ornito.loop.gsc_client import load_gsc_rows
@@ -166,6 +167,60 @@ def _cmd_visibility(args: argparse.Namespace) -> int:
             f"Visibility: {s['visibility_rate']}% | SOMV: {s['somv_pct']}% | "
             f"Citations: {s['citation_rate']}% | Gaps: {len(s['citation_gaps'])}"
         )
+    return 0
+
+
+def _load_html_dir(html_dir: Path) -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    manifest_path = html_dir / "manifest.json"
+    if manifest_path.exists() and manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if isinstance(manifest, dict):
+            for url_key, fname in manifest.items():
+                fp = html_dir / str(fname)
+                if fp.exists() and fp.is_file():
+                    mapping[str(url_key)] = fp.read_text(encoding="utf-8", errors="replace")
+            return mapping
+    for fp in html_dir.glob("*.html"):
+        mapping[f"https://example.com/{fp.name}"] = fp.read_text(encoding="utf-8", errors="replace")
+    return mapping
+
+
+def _cmd_hijack(args: argparse.Namespace) -> int:
+    profile = json.loads(Path(args.profile).read_text(encoding="utf-8"))
+    raw_responses = json.loads(Path(args.import_file).read_text(encoding="utf-8"))
+    html_by_url = _load_html_dir(Path(args.html_dir)) if getattr(args, "html_dir", None) else None
+
+    report = run_citation_hijack(
+        profile,
+        raw_responses,
+        fetch_live=not bool(getattr(args, "no_fetch", False)),
+        max_urls=int(args.max_urls),
+        timeout=float(args.timeout),
+        allow_private=bool(getattr(args, "allow_private", False)),
+        html_by_url=html_by_url,
+        locale=args.locale,
+    )
+    if args.out:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(report.model_dump_json(indent=2), encoding="utf-8")
+    if args.markdown:
+        md_path = Path(args.markdown)
+        md_path.parent.mkdir(parents=True, exist_ok=True)
+        md_path.write_text(render_hijack_markdown(report), encoding="utf-8")
+
+    if args.json:
+        print(report.model_dump_json(indent=2))
+    else:
+        ratio = f"{report.rival_to_own_ratio:.2f}x" if report.rival_to_own_ratio is not None else "N/A"
+        print(
+            f"OrnitoRank Citation Hijack | {report.brand_name} | Own: {report.own_brand_urls} "
+            f"| Rival/3rd-Party: {report.third_party_rival_urls} ({ratio}) "
+            f"| Opportunities: {len(report.opportunities)} | Avg Extract: {report.avg_extract_ms} ms"
+        )
+        for opp in report.opportunities[:5]:
+            print(f"  #{opp.rank} [{opp.priority_score}/100] {opp.domain} ({opp.site_type}) -> {opp.action_type}")
     return 0
 
 
@@ -385,6 +440,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_vis.add_argument("--db", default=".ornito/visibility.db", help="SQLite drift DB path")
     p_vis.add_argument("--json", action="store_true", help="Output JSON summary")
 
+    p_hijack = sub.add_parser(
+        "hijack",
+        help="Extract third-party AI citations and build a prioritized Citation Hijack action plan",
+    )
+    p_hijack.add_argument("--profile", required=True, help="Brand profile JSON path")
+    p_hijack.add_argument("--import", dest="import_file", required=True, help="AI responses or cited URLs JSON path")
+    p_hijack.add_argument("--html-dir", default=None, help="Optional folder with manifest.json mapping URLs to HTML files")
+    p_hijack.add_argument("--no-fetch", action="store_true", help="Skip live HTTP fetching (offline analysis only)")
+    p_hijack.add_argument("--max-urls", type=int, default=25, help="Max third-party URLs to fetch live")
+    p_hijack.add_argument("--timeout", type=float, default=10.0, help="Per-URL HTTP timeout seconds")
+    p_hijack.add_argument("--locale", choices=["en", "tr"], default="en")
+    p_hijack.add_argument("--out", default=None, help="Write JSON report to file")
+    p_hijack.add_argument("--markdown", default=None, help="Write Markdown action plan to file")
+    p_hijack.add_argument("--json", action="store_true", help="Print full JSON report to stdout")
+    p_hijack.add_argument(
+        "--allow-private",
+        action="store_true",
+        help="Allow fetching private/loopback URLs during local dev (disabled by default for SSRF safety)",
+    )
+
     p_loop = sub.add_parser("loop", help="Self-Driving SEO + GEO Loop (find -> draft -> approve -> watch)")
     loop_sub = p_loop.add_subparsers(dest="loop_cmd", required=True)
 
@@ -478,6 +553,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_fix(args)
     if args.command == "visibility":
         return _cmd_visibility(args)
+    if args.command == "hijack":
+        return _cmd_hijack(args)
     if args.command == "loop":
         return _cmd_loop(args)
     if args.command == "badge":
