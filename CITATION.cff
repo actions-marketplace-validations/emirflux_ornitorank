@@ -1,20 +1,22 @@
 cff-version: 1.2.0
-message: "If you cite OrnitoRank or the 10,344-Domain State of AI Search Readiness 2026 dataset, please cite it using the metadata below."
-title: "OrnitoRank: Deterministic AI Search Intelligence & State of AI Search Readiness 2026 (10,344-Domain Benchmark)"
-version: "0.2.2"
-date-released: "2026-12-18"
-license: "MIT"
-url: "https://ornitorank.me"
-repository-code: "https://github.com/emirflux/ornitorank"
+title: "OrnitoRank: Open-Source GEO Fix Compiler, CI Gate & 10-Tool MCP Server"
+message: "If you use OrnitoRank CLI, fixers, or MCP tools in articles, audits, or research, please cite it as below."
+type: software
 authors:
-  - name: "OrnitoRank Contributors"
-    email: "hello@ornitorank.me"
+  - family-names: "OrnitoRank"
+    alias: "emirflux"
     website: "https://ornitorank.me"
+repository-code: "https://github.com/emirflux/ornitorank"
+url: "https://ornitorank.me"
+license: MIT
+version: "0.2.2"
+date-released: "2026-12-25"
 keywords:
+  - geo
+  - aeo
   - ai-search
-  - generative-engine-optimization
-  - technical-seo
+  - seo
+  - mcp-server
   - json-ld
   - llms-txt
-  - model-context-protocol
-  - benchmark
+  - github-action
