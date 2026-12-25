@@ -122,6 +122,7 @@ def test_mcp_server_initialize_tools_list_and_calls():
         "ornito_compile_framework_fix",
         "ornito_telemetry_snippet",
         "ornito_analyze_visibility",
+        "ornito_citation_hijack",
         "ornito_loop_find_and_draft",
         "ornito_generate_badge",
         "ornito_prospect_domain",

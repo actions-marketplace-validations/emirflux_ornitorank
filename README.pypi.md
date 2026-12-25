@@ -8,16 +8,16 @@
   </picture>
 </a>
 
-### Make ChatGPT, Perplexity, Claude & Google AI Actually Find, Read, and Cite Your Site
+### Open-Source GEO Fix Compiler & Citation Hijack Engine
 
-**One command audits live AI search bots (`OAI-SearchBot` ≠ `GPTBot`), generates drop-in Next.js / Shopify / WordPress / ikas fix files, and tracks real `chatgpt.com` traffic — MIT open-source CLI, GitHub Action & 9-tool MCP server.**
+**Fix why ChatGPT, Perplexity, Claude & Google AI cite your rivals instead of you — deterministic CLI, GitHub Action CI gate, Next.js/Shopify/WordPress/ikas patches, and 10-tool MCP server (MIT).**
 
-Reproducible benchmark of **10,344 domains** (**4,573** reachable): **53.1%** lack core Entity JSON-LD and only **24.1%** publish `/llms.txt`.
+Empirical benchmark of **10,344 domains** (**4,573** reachable): **53.1%** lack core Entity JSON-LD and only **24.1%** publish `/llms.txt` — including **Linear (82)**, **GitHub (82)**, **PostHog (70)**, **Databricks (70)**, and **Vimeo (36)**.
 
 [![CI](https://github.com/emirflux/ornitorank/actions/workflows/ci.yml/badge.svg)](https://github.com/emirflux/ornitorank/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/ornitorank?color=6d38f5)](https://pypi.org/project/ornitorank/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6d38f5.svg)](LICENSE)
-[![MCP 9 Tools](https://img.shields.io/badge/MCP-9%20Tools%20(stdio)-10B981.svg)](server.json)
+[![MCP 10 Tools](https://img.shields.io/badge/MCP-10%20Tools%20(stdio)-10B981.svg)](server.json)
 [![Glama MCP](https://glama.ai/mcp/servers/emirflux/ornitorank/badge)](https://glama.ai/mcp/servers/emirflux/ornitorank)
 [![10.3K Benchmark](https://img.shields.io/badge/Audited-10%2C344%20Domains-0284c7.svg)](benchmarks/state-of-ai-search-2026/REPORT.md)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-AI%20Search%20CI%20Gate-6d38f5?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/ornitorank-ai-search-ci-gate)
@@ -45,9 +45,13 @@ OrnitoRank Fix (nextjs) | example.com | Files: 3 | Zero-Hallucination: True
 # 3. Detect real human traffic arriving from ChatGPT, Perplexity & Claude
 $ uvx --from ornitorank ornito telemetry referral "https://chatgpt.com/?q=best+geo+tool"
 ChatGPT (vendor=OpenAI, via=referer, ai_ref=True)
+
+# 4. Find third-party pages pushing your rivals in AI answers & generate a Citation Hijack playbook
+$ ornito hijack --profile examples/example_brand_profile.json --import examples/example_visibility_responses.json --no-fetch --markdown hijack-plan.md
+OrnitoRank Citation Hijack | AcmeCloud | Own: 1 | Rival/3rd-Party: 3 (3.00x) | Opportunities: 3
 ```
 
-Using **Cursor** or **Claude Code**? Connect the **9-tool MCP server** with `uvx --from ornitorank ornito-mcp` or try live in your browser at **[ornitorank.me](https://ornitorank.me)**.
+Using **Cursor** or **Claude Code**? Connect the **10-tool MCP server** with `uvx --from ornitorank ornito-mcp` or try live in your browser at **[ornitorank.me](https://ornitorank.me)**. Companion benchmark dataset: **[open-geo-benchmarks](https://github.com/emirflux/open-geo-benchmarks)**.
 
 <div align="center" id="product-demo">
 

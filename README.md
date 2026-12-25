@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/emirflux/open-geo-benchmarks">Open GEO Benchmarks</a></p>
+
 <a href="https://ornitorank.me">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/emirflux/ornitorank/main/assets/ornitorank-logo-dark.png" />
@@ -8,21 +10,21 @@
   </picture>
 </a>
 
-### Make ChatGPT, Perplexity, Claude & Google AI Actually Find, Read, and Cite Your Site
+### Open-Source GEO Fix Compiler & Citation Hijack Engine
 
-**One command audits live AI search bots (`OAI-SearchBot` ≠ `GPTBot`), generates drop-in Next.js / Shopify / WordPress / ikas fix files, and tracks real `chatgpt.com` traffic — MIT open-source CLI, GitHub Action & 9-tool MCP server.**
+**Fix why ChatGPT, Perplexity, Claude & Google AI cite your rivals instead of you — deterministic CLI, GitHub Action CI gate, Next.js/Shopify/WordPress/ikas patches, and 10-tool MCP server (MIT).**
 
-Reproducible benchmark of **10,344 domains** (**4,573** reachable): **53.1%** lack core Entity JSON-LD and only **24.1%** publish `/llms.txt`.
+Empirical benchmark of **10,344 domains** (**4,573** reachable): **53.1%** lack core Entity JSON-LD and only **24.1%** publish `/llms.txt` — including **Linear (82)**, **GitHub (82)**, **PostHog (70)**, **Databricks (70)**, and **Vimeo (36)**.
 
 [![CI](https://github.com/emirflux/ornitorank/actions/workflows/ci.yml/badge.svg)](https://github.com/emirflux/ornitorank/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/ornitorank?color=6d38f5)](https://pypi.org/project/ornitorank/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6d38f5.svg)](LICENSE)
-[![MCP 9 Tools](https://img.shields.io/badge/MCP-9%20Tools%20(stdio)-10B981.svg)](server.json)
+[![MCP 10 Tools](https://img.shields.io/badge/MCP-10%20Tools%20(stdio)-10B981.svg)](server.json)
 [![Glama MCP](https://glama.ai/mcp/servers/emirflux/ornitorank/badge)](https://glama.ai/mcp/servers/emirflux/ornitorank)
 [![10.3K Benchmark](https://img.shields.io/badge/Audited-10%2C344%20Domains-0284c7.svg)](benchmarks/state-of-ai-search-2026/REPORT.md)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-AI%20Search%20CI%20Gate-6d38f5?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/ornitorank-ai-search-ci-gate)
 
-[Try in 10s](#-try-it-in-10-seconds-zero-setup) · [Demo](#-product-demo) · [Who Is It For](#-who-is-ornitorank-for) · [10.3K Benchmark](#-state-of-ai-search-readiness-2026-10344-brand-benchmark) · [Quick Start](#-quick-start) · [Proof & Security](#-verifiable-proof-test-suite--mcp-security)
+[Try in 10s](#-try-it-in-10-seconds-zero-setup) · [Citation Hijack](#-citation-hijack-new) · [10.3K Benchmark](#-state-of-ai-search-readiness-2026-10344-brand-benchmark) · [Quick Start](#-quick-start) · [Proof & Security](#-verifiable-proof-test-suite--mcp-security)
 
 </div>
 
@@ -45,9 +47,13 @@ OrnitoRank Fix (nextjs) | example.com | Files: 3 | Zero-Hallucination: True
 # 3. Detect real human traffic arriving from ChatGPT, Perplexity & Claude
 $ uvx --from ornitorank ornito telemetry referral "https://chatgpt.com/?q=best+geo+tool"
 ChatGPT (vendor=OpenAI, via=referer, ai_ref=True)
+
+# 4. Find third-party pages pushing your rivals in AI answers & generate a Citation Hijack playbook
+$ ornito hijack --profile examples/example_brand_profile.json --import examples/example_visibility_responses.json --no-fetch --markdown hijack-plan.md
+OrnitoRank Citation Hijack | AcmeCloud | Own: 1 | Rival/3rd-Party: 3 (3.00x) | Opportunities: 3
 ```
 
-Using **Cursor** or **Claude Code**? Connect the **9-tool MCP server** with `uvx --from ornitorank ornito-mcp`, install the **Agent Skills** (including the `100 vs 100` Citation Depth tie-breaker) with `npx skills add emirflux/ornitorank`, or try live in your browser at **[ornitorank.me](https://ornitorank.me)**.
+Using **Cursor** or **Claude Code**? Connect the **10-tool MCP server** with `uvx --from ornitorank ornito-mcp`, install the **Agent Skills** (including the `100 vs 100` Citation Depth tie-breaker) with `npx skills add emirflux/ornitorank`, or try live in your browser at **[ornitorank.me](https://ornitorank.me)**.<a id="citation-hijack"></a>
 
 <div align="center" id="product-demo">
 
@@ -115,7 +121,8 @@ OrnitoRank separates deterministic technical extraction from probabilistic LLM v
 | **Dual AI Bot & Referral Edge Telemetry** | `ornito telemetry` | Generates zero-cookie, zero-IP Next.js Edge Middleware and Cloudflare Worker snippets using `waitUntil` (0ms latency impact) that log both AI crawler visits and real human clicks arriving from `chatgpt.com`, `perplexity.ai`, `claude.ai`, `gemini.google.com`, `grok.com`, and `copilot.microsoft.com`. |
 | **Cross-Border AI Visibility & SOMV** | `ornito visibility` | Tracks Share of Model Voice (SOMV), rank, sentiment, and third-party citation sources across buyer/supplier country corridors (`EN`, `DE`, `RU`, `TR`) with SQLite historical drift and automatic multi-provider free LLM failover (`Groq → Cerebras → SambaNova → OpenRouter`) or Docker SearXNG grounding. |
 | **Self-Driving SEO + GEO Loop** | `ornito loop` | Combines Google Search Console striking-distance pages (positions 4–15) with technical/citation gaps into **one human-approved rolling draft**, enforces safety guardrails, and tracks 14-day post-publish metrics for `ROLLBACK_RECOMMENDED` alerts. |
-| **MCP Server & Agent Skills** | `ornito-mcp` / `skills/` | Exposes **9 stdio MCP tools** for Claude Code, Cursor, Antigravity, and Codex alongside **5 modular Agent Skills**. Includes `server.json` for the Official MCP Registry. |
+| **MCP Server & Agent Skills** | `ornito-mcp` / `skills/` | Exposes **10 stdio MCP tools** (including `ornito_citation_hijack`) for Claude Code, Cursor, Antigravity, and Codex alongside **5 modular Agent Skills**. Includes `server.json` for the Official MCP Registry. |
+| **Citation Hijack Engine (NEW)** | `ornito hijack` | Extracts third-party pages cited by AI engines (optionally accelerated with `webxtract` — install via `pip install "ornitorank[fast]"`), detects comparison tables, competitor evidence snippets, and outreach links, and emits a prioritized EN/TR action playbook. |
 | **Ethical Benchmark & Prospector** | `ornito benchmark` / `ornito prospect` | Resumable JSONL-checkpointed crawling that strictly honors `robots.txt` (`OrnitoBot`), scores fixable opportunities, and generates visual HTML audit cards. |
 
 ---
@@ -131,6 +138,28 @@ Using `ornito benchmark`, we audited **10,344 public domains** across 7 cohorts 
 - **`/llms.txt` Adoption (Reachable Denominator `n = 4,573`):** **24.1% (`1,103 / 4,573`)** across HTTP 200 reachable domains — led sharply by **E-Commerce (`75.2%`, `82 / 109`)** and **SaaS (`74.7%`, `112 / 150`)** compared to mainstream Global Web (**`18.8%`**, `773 / 4,108`).
 - **Agentic Commerce (`/.well-known/ucp`):** **2.3% (`105 / 4,573`)** across HTTP 200 reachable domains — a massive greenfield before AI shopping agents standardize catalog discovery.
 - **Accidental AI Search Blocking (`n = 4,573`):** **5.8% (`263 / 4,573`)** of reachable domains actively block live AI search bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`), while **12.2% (`558 / 4,573`)** opt out of model training crawlers (`GPTBot`, `ClaudeBot`, `Google-Extended`).
+
+### Iconic Brands AI Readiness Snapshot (Real Live Crawl Data)
+
+Full datasets & reproducible GEO Engine benchmark: **[open-geo-benchmarks](https://github.com/emirflux/open-geo-benchmarks)** · [`benchmarks/state-of-ai-search-2026/dataset.csv`](benchmarks/state-of-ai-search-2026/dataset.csv).
+
+| Brand | Domain | Score | Entity JSON-LD | `/llms.txt` | Main Gap Found |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Stripe** | `stripe.com` | **100** | Yes | Yes | — |
+| **Vercel** | `vercel.com` | **100** | Yes | Yes | — |
+| **Supabase** | `supabase.com` | **100** | Yes | Yes | — |
+| **Peec AI** | `peec.ai` | **100** | Yes | Yes | — |
+| **Otterly.AI** | `otterly.ai` | **100** | Yes | Yes | — |
+| **Profound** | `tryprofound.com` | **100** | Yes | No | `LLMS_TXT_MISSING` |
+| **Linear** | `linear.app` | **82** | **No** | Yes | `MISSING_ENTITY_SCHEMA` |
+| **GitHub** | `github.com` | **82** | **No** | Yes | `MISSING_ENTITY_SCHEMA` |
+| **AthenaHQ** | `athenahq.ai` | **82** | **No** | Yes | `MISSING_ENTITY_SCHEMA` |
+| **SE Ranking** | `seranking.com` | **82** | **No** | No | `MISSING_ENTITY_SCHEMA` |
+| **Scrunch AI** | `scrunchai.com` | **78** | **No** | Yes | `MISSING_ENTITY_SCHEMA`, `MISSING_CANONICAL` |
+| **Clearscope** | `clearscope.io` | **78** | **No** | No | `MISSING_ENTITY_SCHEMA`, `MISSING_CANONICAL` |
+| **PostHog** | `posthog.com` | **70** | **No** | Yes | `MISSING_ENTITY_SCHEMA`, `MISSING_TITLE`, `MISSING_CANONICAL` |
+| **Databricks** | `databricks.com` | **70** | **No** | Yes | `MISSING_ENTITY_SCHEMA`, `MISSING_TITLE`, `MISSING_CANONICAL` |
+| **Vimeo** | `vimeo.com` | **36** | **No** | Yes | `META_NOINDEX`, `MISSING_ENTITY_SCHEMA` |
 
 <details>
 <summary><strong>View Cohort Breakdown Across All 10,344 Audited Domains</strong></summary>
@@ -315,11 +344,11 @@ Add OrnitoRank to your MCP client configuration (or run `uvx --from ornitorank o
 }
 ```
 
-**Exposed MCP Tools (9):**
+**Exposed MCP Tools (10):**
 - `ornito_audit_url` · `ornito_audit_html`
 - `ornito_compile_fix` · `ornito_compile_framework_fix`
 - `ornito_telemetry_snippet`
-- `ornito_analyze_visibility`
+- `ornito_analyze_visibility` · `ornito_citation_hijack`
 - `ornito_loop_find_and_draft`
 - `ornito_generate_badge`
 - `ornito_prospect_domain`
@@ -332,7 +361,7 @@ Add OrnitoRank to your MCP client configuration (or run `uvx --from ornitorank o
 
 [![OrnitoRank MCP server](https://glama.ai/mcp/servers/emirflux/ornitorank/badge)](https://glama.ai/mcp/servers/emirflux/ornitorank)
 
-- Browse all **9 verified MCP tools** and inspect the live server quality score on [Glama.ai](https://glama.ai/mcp/servers/emirflux/ornitorank).
+- Browse all **10 verified MCP tools** and inspect the live server quality score on [Glama.ai](https://glama.ai/mcp/servers/emirflux/ornitorank).
 - Test prompts and tool calls directly in your browser using [Glama MCP Inspector](https://glama.ai/mcp/inspector) before installing locally.
 
 <details>
@@ -420,7 +449,7 @@ Every engineering claim in this repository is backed by reproducible files in [`
 | **Deterministic 100-pt GEO Rubric** | Zero LLM calls or network heuristics in scoring; identical HTML + `robots.txt` inputs always yield byte-identical scores and findings across Python 3.11 / 3.12 CI matrices. | [`tests/test_geo_readiness.py`](tests/test_geo_readiness.py), [`tests/test_unified_audit.py`](tests/test_unified_audit.py) |
 | **Zero-Hallucination JSON-LD Compiler** | Missing product barcodes, SKUs, prices, or reviews are emitted explicitly as `TRULY_MISSING`; GTINs are validated mathematically with check digits via `python-stdnum`. | [`tests/test_catalog_compiler.py`](tests/test_catalog_compiler.py), [`src/ornito/audit/catalog/compiler.py`](src/ornito/audit/catalog/compiler.py) |
 | **SSRF-Safe Fetching & Playwright Fallback** | Blocks non-HTTP(S) schemes, private/loopback/metadata IPs (`127.0.0.1`, `169.254.169.254`, `::ffff:127.0.0.1`), DNS rebinding, HTTP redirect hops, and Playwright subresources unless `--allow-private` is passed explicitly. | [`tests/test_security_ssrf.py`](tests/test_security_ssrf.py), [`src/ornito/security.py`](src/ornito/security.py) |
-| **MCP Server Boundaries (`ornito-mcp`)** | 9 stdio JSON-RPC tools run with SSRF guardrails enabled (`allow_private=False`), zero arbitrary shell execution, and zero phone-home telemetry. | [`tests/test_cli_and_mcp.py`](tests/test_cli_and_mcp.py), [`SECURITY.md`](SECURITY.md) |
+| **MCP Server Boundaries (`ornito-mcp`)** | 10 stdio JSON-RPC tools run with SSRF guardrails enabled (`allow_private=False`), zero arbitrary shell execution, and zero phone-home telemetry. | [`tests/test_cli_and_mcp.py`](tests/test_cli_and_mcp.py), [`tests/test_hijack.py`](tests/test_hijack.py), [`SECURITY.md`](SECURITY.md) |
 | **Framework Patches & Loop Guardrails** | Verifies multi-file Next.js/Shopify/WP/ikas outputs, cookie-free Edge telemetry classification, `pip check` + `pip-audit` dependency hygiene, and quarantine of destructive loop drafts. | [`tests/test_framework_fixers.py`](tests/test_framework_fixers.py), [`tests/test_telemetry.py`](tests/test_telemetry.py), [`tests/test_loop.py`](tests/test_loop.py) |
 
 Run the full verification suite locally:

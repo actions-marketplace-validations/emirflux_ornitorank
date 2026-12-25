@@ -10,6 +10,7 @@ from ornito import __version__
 from ornito.audit.catalog.pipeline import analyze_pdp, fetch_and_analyze_url
 from ornito.audit.unified import audit_bundle, audit_url
 from ornito.fixers import compile_framework_fix
+from ornito.hijack import run_citation_hijack
 from ornito.loop.drafter import build_rolling_draft
 from ornito.loop.finder import find_opportunities
 from ornito.loop.models import GscRow
@@ -140,6 +141,22 @@ TOOLS: list[dict[str, Any]] = [
             "required": ["domain"],
         },
     },
+    {
+        "name": "ornito_citation_hijack",
+        "description": "Analyze third-party pages cited by AI engines where rivals beat your brand, extract competitor evidence (via webxtract when installed), and emit a prioritized Citation Hijack action plan.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "brand_profile": {"type": "object"},
+                "responses": {"type": "array", "items": {"type": ["object", "string"]}},
+                "html_by_url": {"type": "object", "description": "Optional pre-fetched map of URL -> raw HTML"},
+                "fetch_live": {"type": "boolean", "default": False},
+                "max_urls": {"type": "integer", "default": 15, "minimum": 0, "maximum": 100},
+                "locale": {"type": "string", "enum": ["en", "tr"], "default": "en"},
+            },
+            "required": ["brand_profile", "responses"],
+        },
+    },
 ]
 
 
@@ -225,6 +242,17 @@ def _call_tool(name: str, args: dict[str, Any]) -> str:
             include_referrals=bool(args.get("include_referrals", True)),
         )
         return snip.model_dump_json(indent=2)
+
+    if name == "ornito_citation_hijack":
+        report = run_citation_hijack(
+            args["brand_profile"],
+            args["responses"],
+            html_by_url=args.get("html_by_url"),
+            fetch_live=bool(args.get("fetch_live", False)),
+            max_urls=int(args.get("max_urls", 15)),
+            locale=str(args.get("locale") or "en"),
+        )
+        return report.model_dump_json(indent=2)
 
     raise ValueError(f"Unknown tool: {name}")
 
